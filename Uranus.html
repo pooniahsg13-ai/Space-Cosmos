@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uranus: The Sideways Planet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4db6ac;
+            --accent-color: #80cbc4;
+            --dark-bg: #00695c;
+            --light-bg: #e0f2f1;
+            --text-dark: #333;
+            --text-light: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--light-bg);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            color: var(--accent-color);
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(to right, #4db6ac, #80cbc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(77, 182, 172, 0.2);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--accent-color);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1614313913007-2b4ae8ce32d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 40px;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .nickname-badge {
+            display: inline-block;
+            background: rgba(77, 182, 172, 0.9);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .highlights {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .highlights h2 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .highlight-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .highlight-card {
+            background-color: #e0f2f1;
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .highlight-card i {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .content-section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section-title i {
+            color: var(--accent-color);
+        }
+        
+        .content-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .fact-item {
+            background-color: #e0f2f1;
+            padding: 20px;
+            border-radius: 8px;
+            border-top: 3px solid var(--accent-color);
+        }
+        
+        .fact-label {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .fact-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .missions-timeline {
+            position: relative;
+            margin: 40px 0;
+            padding-left: 30px;
+        }
+        
+        .missions-timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .mission-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .mission-item:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .mission-year {
+            position: absolute;
+            left: -40px;
+            top: 0;
+            background-color: var(--accent-color);
+            color: white;
+            width: 70px;
+            text-align: center;
+            padding: 5px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+        
+        .mission-content {
+            margin-left: 40px;
+        }
+        
+        .mission-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .name-section {
+            background-color: rgba(77, 182, 172, 0.7);
+            padding: 50px;
+            border-radius: 20px;
+            margin: 60px 0;
+            color: white;
+        }
+        
+        .name-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .name-section p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+            max-width: 800px;
+        }
+        
+        .simple-footer {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #ddd;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+                padding: 0 20px;
+            }
+            
+            .hero {
+                padding: 60px 0;
+                min-height: 400px;
+            }
+            
+            .content-section {
+                padding: 30px 20px;
+            }
+            
+            .name-section {
+                padding: 30px 20px;
+            }
+            
+            .missions-timeline {
+                padding-left: 20px;
+            }
+            
+            .mission-year {
+                position: relative;
+                left: 0;
+                margin-bottom: 15px;
+                width: auto;
+                display: inline-block;
+            }
+            
+            .mission-content {
+                margin-left: 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .highlight-items, .facts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-globe-americas"></i>
+                    <div>
+                        <div>Uranus: The Sideways Planet</div>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#highlights">Highlights</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#facts">Facts</a></li>
+                        <li><a href="#exploration">Exploration</a></li>
+                        <li><a href="solar-system.html">Back to Solar System</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Uranus: The Sideways Planet</h1>
+            <p>The seventh planet from the Sun, Uranus is an ice giant that rotates on its side, making it unique among planets in our solar system with extreme seasons and a pale blue color.</p>
+            <div class="nickname-badge">Nickname: The Sideways Planet</div>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="highlights" id="highlights">
+            <h2>Highlights</h2>
+            <div class="highlight-items">
+                <div class="highlight-card">
+                    <i class="fas fa-sync-alt"></i>
+                    <p><strong>Sideways Rotation:</strong> Uranus rotates on its side at a 98-degree angle, likely due to a giant collision early in its history.</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-snowflake"></i>
+                    <p><strong>Ice Giant:</strong> Uranus is classified as an ice giant, composed mostly of ices (water, methane, ammonia) and rock.</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-ring"></i>
+                    <p><strong>Faint Rings:</strong> Uranus has 13 known rings, much darker and less prominent than Saturn's rings.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="about">
+            <h2 class="section-title"><i class="fas fa-globe-americas"></i> What's Uranus Like?</h2>
+            <p>Uranus is often described as an "ice giant" planet. Most of its mass is a hot, dense fluid of "icy" materials – water, methane, and ammonia – above a small rocky core.</p>
+            
+            <div class="content-columns">
+                <div>
+                    <p>Uranus has the coldest planetary atmosphere in the Solar System, with a minimum temperature of -224°C (-371°F). The planet's blue-green color comes from methane gas in the atmosphere, which absorbs red light and reflects blue light.</p>
+                    
+                    <p>Uranus has a unique configuration among planets because its axis of rotation is tilted sideways, nearly into the plane of its solar orbit. This gives Uranus extreme seasons, with each pole getting around 42 years of continuous sunlight followed by 42 years of darkness.</p>
+                </div>
+                <div>
+                    <p>Uranus has 27 known moons, all named after characters from the works of William Shakespeare and Alexander Pope. The five main moons are Miranda, Ariel, Umbriel, Titania, and Oberon.</p>
+                    
+                    <p>The planet's magnetic field is peculiar in that it is not centered on the planet and is tilted at 59° from the axis of rotation. This lopsided magnetic field creates an asymmetrical magnetosphere.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2 class="section-title"><i class="fas fa-microscope"></i> Why Study Uranus?</h2>
+            <p>Uranus represents a class of planets that appears to be common throughout the galaxy - ice giants. Studying Uranus helps us understand planetary formation and evolution.</p>
+            
+            <div class="content-columns">
+                <div>
+                    <p>Uranus' extreme axial tilt provides a natural laboratory for studying atmospheric dynamics under conditions not found on any other planet in our solar system.</p>
+                </div>
+                <div>
+                    <p>As one of two ice giants in our solar system (along with Neptune), understanding Uranus helps us interpret data from exoplanet discoveries, as many exoplanets appear to be ice giants.</p>
+                    
+                    <p>Uranus' unusual magnetic field and radiation environment offer insights into planetary magnetic field generation and space weather phenomena.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="facts">
+            <h2 class="section-title"><i class="fas fa-chart-bar"></i> Uranus Facts</h2>
+            <div class="facts-grid">
+                <div class="fact-item">
+                    <div class="fact-label">Average Temperature</div>
+                    <div class="fact-value">-195°C (-320°F)</div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-label">Distance from Sun</div>
+                    <div class="fact-value">2.9 billion km<br>(1.8 billion miles)</div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-label">Diameter</div>
+                    <div class="fact-value">50,724 km<br>(31,518 miles)</div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-label">Volume</div>
+                    <div class="fact-value">68.3 trillion km³</div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-label">Gravity</div>
+                    <div class="fact-value">8.7 m/s²<br>(89% of Earth's)</div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-label">Rotation Period</div>
+                    <div class="fact-value">17.2 hours</div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-label">Orbital Period</div>
+                    <div class="fact-value">84 Earth years</div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-label">Known Moons</div>
+                    <div class="fact-value">27</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="exploration">
+            <h2 class="section-title"><i class="fas fa-rocket"></i> Exploring Uranus</h2>
+            <p>Uranus has been visited by only one spacecraft, Voyager 2, which provided the first close-up images and data about the planet and its moons.</p>
+            
+            <div class="missions-timeline">
+                <div class="mission-item">
+                    <div class="mission-year">1986</div>
+                    <div class="mission-content">
+                        <div class="mission-title">Voyager 2</div>
+                        <p>The only spacecraft to visit Uranus, flying within 81,500 km of the planet's cloud tops. Discovered 10 new moons and studied the planet's unique atmosphere, rings, and magnetic field.</p>
+                    </div>
+                </div>
+                
+                <div class="mission-item">
+                    <div class="mission-year">2030s (Proposed)</div>
+                    <div class="mission-content">
+                        <div class="mission-title">Uranus Orbiter and Probe</div>
+                        <p>A proposed NASA mission to conduct an in-depth study of Uranus, potentially including an atmospheric probe and extended orbital observations of the planet and its moons.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="name-section">
+            <h2>Why Is It Called Uranus?</h2>
+            <p>Uranus is named after the ancient Greek deity of the sky, Ouranos, who was the father of Cronus (Saturn) and grandfather of Zeus (Jupiter). It was the first planet discovered in modern times.</p>
+            <p>The planet was discovered by William Herschel in 1781. He originally wanted to name it "Georgium Sidus" (George's Star) after King George III, but the name Uranus, suggested by astronomer Johann Bode, eventually gained acceptance as it followed the mythological tradition of naming planets after Roman gods.</p>
+        </section>
+    </div>
+
+    <div class="simple-footer">
+        <p>Uranus Information Source: Based on NASA Uranus Mission data</p>
+    </div>
+
+    <script>
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                if(targetId.startsWith('#')) {
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                } else {
+                    window.location.href = targetId;
+                }
+            });
+        });
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fact-item').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(item);
+        });
+        
+        const missionItems = document.querySelectorAll('.mission-item');
+        missionItems.forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateX(-20px)';
+            item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        });
+        
+        const missionObserver = new IntersectionObserver(function(entries) {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateX(0)';
+                    }, index * 200);
+                }
+            });
+        }, observerOptions);
+        
+        missionItems.forEach(item => {
+            missionObserver.observe(item);
+        });
+    </script>
+</body>
+</html>

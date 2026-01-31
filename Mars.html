@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mars: The Red Planet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #c62828;
+            --accent-color: #ef6c00;
+            --dark-bg: #8e0000;
+            --light-bg: #ffebee;
+            --text-dark: #333;
+            --text-light: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--light-bg);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            color: var(--accent-color);
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(to right, #c62828, #ef5350);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(198, 40, 40, 0.2);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--accent-color);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1472&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .nickname-badge {
+            display: inline-block;
+            background: rgba(198, 40, 40, 0.9);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .highlights {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .highlights h2 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .highlight-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .highlight-card {
+            background-color: #ffebee;
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .highlight-card i {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .content-section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section-title i {
+            color: var(--accent-color);
+        }
+        
+        .content-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .fact-item {
+            background-color: #ffebee;
+            padding: 20px;
+            border-radius: 8px;
+            border-top: 3px solid var(--accent-color);
+        }
+        
+        .fact-label {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .fact-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .missions-timeline {
+            position: relative;
+            margin: 40px 0;
+            padding-left: 30px;
+        }
+        
+        .missions-timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .mission-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .mission-item:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .mission-year {
+            position: absolute;
+            left: -40px;
+            top: 0;
+            background-color: var(--accent-color);
+            color: white;
+            width: 70px;
+            text-align: center;
+            padding: 5px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+        
+        .mission-content {
+            margin-left: 40px;
+        }
+        
+        .mission-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .name-section {
+            background-color: rgba(198, 40, 40, 0.7);
+            padding: 50px;
+            border-radius: 20px;
+            margin: 60px 0;
+            color: white;
+        }
+        
+        .name-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .name-section p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+            max-width: 800px;
+        }
+        
+        .simple-footer {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #ddd;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+                padding: 0 20px;
+            }
+            
+            .content-section {
+                padding: 30px 20px;
+            }
+            
+            .name-section {
+                padding: 30px 20px;
+            }
+            
+            .missions-timeline {
+                padding-left: 20px;
+            }
+            
+            .mission-year {
+                position: relative;
+                left: 0;
+                margin-bottom: 15px;
+                width: auto;
+                display: inline-block;
+            }
+            
+            .mission-content {
+                margin-left: 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .highlight-items, .facts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-globe-americas"></i>
+                    <div>
+                        <div>Mars: The Red Planet</div>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#highlights">Highlights</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#facts">Facts</a></li>
+                        <li><a href="#exploration">Exploration</a></li>
+                        <li><a href="solar-system.html">Back to Solar System</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Mars: The Red Planet</h1>
+            <p>The fourth planet from the Sun and Earth's next-door neighbor, Mars is a cold desert world with a thin atmosphere that holds clues to planetary evolution and the potential for past life.</p>
+            <div class="nickname-badge">Nickname: The Red Planet</div>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="highlights" id="highlights">
+            <h2>Highlights</h2>
+            <div class="highlight-items">
+                <div class="highlight-card">
+                    <i class="fas fa-mountain"></i>
+                    <p><strong>Olympus Mons:</strong> The largest volcano in the solar system, towering 16 miles (25 km) high - nearly three times taller than Mount Everest.</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-water"></i>
+                    <p><strong>Ancient Water:</strong> Evidence of ancient rivers, lakes, and possibly oceans suggests Mars was once much warmer and wetter.</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-search"></i>
+                    <p><strong>Life Search:</strong> Multiple missions are searching for signs of past or present microbial life on the Red Planet.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="about">
+            <h2 class="section-title"><i class="fas fa-globe-americas"></i> What's Mars Like?</h2>
+            <p>Mars is a cold desert world. It is half the size of Earth. Mars is sometimes called the Red Planet because iron minerals in the Martian soil oxidize, or rust, causing the soil and atmosphere to look red.</p>
+            
+            <div class="content-columns">
+                <div>
+                    <p>Mars has a thin atmosphere made up mostly of carbon dioxide (CO₂), argon (Ar), nitrogen (N₂), and a small amount of oxygen and water vapor. The atmosphere is so thin that liquid water cannot exist on the surface for long, quickly evaporating or freezing.</p>
+                    
+                    <p>Mars has polar ice caps that contain water ice and frozen carbon dioxide. These caps grow and shrink with the Martian seasons. The planet experiences dust storms that can grow to encircle the entire planet, lasting for months.</p>
+                </div>
+                <div>
+                    <p>Mars has two small moons, Phobos and Deimos, which are thought to be captured asteroids. Phobos orbits so close to Mars that it's gradually being pulled closer and will eventually crash into the planet or break apart.</p>
+                    
+                    <p>The Martian surface is marked by enormous canyons, extinct volcanoes, and impact craters. Valles Marineris is a system of canyons that stretches over 2,500 miles (4,000 km), making it one of the largest canyons in the solar system.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2 class="section-title"><i class="fas fa-microscope"></i> Why Study Mars?</h2>
+            <p>Mars is the most explored planet in our solar system (besides Earth) because it's the most similar to Earth and could potentially support human exploration.</p>
+            
+            <div class="content-columns">
+                <div>
+                    <p>Mars preserves a record of its early climate, which may have been wet and warm - conditions that could have supported life. By studying Mars, we learn about the early history of rocky planets, including Earth.</p>
+                </div>
+                <div>
+                    <p>Mars is the next step for human exploration of the solar system. NASA and other space agencies are developing technologies and studying the Martian environment to prepare for eventual human missions.</p>
+                    
+                    <p>The search for life on Mars drives much of the exploration. While no evidence of current life has been found, missions continue to search for signs of ancient microbial life in rocks and soil.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="facts">

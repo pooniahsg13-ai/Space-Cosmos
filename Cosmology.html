@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Welcome to My Universe</title>
+  <style>
+    @font-face {
+      font-family: 'Orbitron';
+      src: local('Orbitron'), local('Orbitron-Regular');
+      font-weight: 500;
+    }
+    
+    @font-face {
+      font-family: 'SpaceGrotesk';
+      src: local('SpaceGrotesk'), local('Space Grotesk'), local('SpaceGrotesk-Regular');
+      font-weight: 400;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: black;
+      color: white;
+      overflow-y: auto;
+      font-family: 'SpaceGrotesk', Arial, Helvetica, sans-serif;
+    }
+
+    .universe {
+      position: fixed;
+      inset: 0;
+      background: black;
+      background-image: url("file:///C:/Users/sahil/OneDrive/Desktop/Website%20Design%20Concepts/Assignments/cosmos-1024x561.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      animation: universeBreath 30s ease-in-out infinite;
+      transform-origin: center;
+      opacity: 1;
+      transition: opacity 0.5s ease;
+      z-index: 1;
+    }
+
+    .universe.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .universe::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    @keyframes universeBreath {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .hero {
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .hero h1 {
+      position: relative;
+      z-index: 2;
+      font-size: 4rem;
+      text-shadow:
+        0 0 12px rgba(255,255,255,0.6),
+        0 0 24px rgba(180,180,255,0.5);
+      font-family: 'Orbitron', sans-serif;
+      margin-bottom: 20px;
+    }
+
+    .hero-subtitle {
+      position: relative;
+      z-index: 2;
+      font-size: 1.4rem;
+      color: #a0e7ff;
+      font-family: 'SpaceGrotesk', sans-serif;
+      text-shadow: 0 0 10px rgba(160, 231, 255, 0.7);
+      max-width: 600px;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+
+    .hero-subtitle .star {
+      color: #ffcc00;
+      font-size: 1.6rem;
+      margin: 0 10px;
+      text-shadow: 0 0 15px rgba(255, 204, 0, 0.8);
+      vertical-align: middle;
+    }
+
+    .cosmic-panel {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1000;
+      max-width: 400px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: rgba(5, 5, 20, 0.92);
+      border-radius: 16px;
+      border: 1px solid rgba(125, 249, 255, 0.3);
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 0 40px rgba(125, 249, 255, 0.05);
+      backdrop-filter: blur(20px);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      padding: 25px;
+      font-family: Arial, sans-serif;
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .cosmic-panel.hidden {
+      opacity: 0;
+      transform: translateX(-100%);
+      pointer-events: none;
+    }
+
+    .cosmic-panel:hover {
+      box-shadow: 
+        0 12px 40px rgba(0, 0, 0, 0.4),
+        inset 0 0 60px rgba(125, 249, 255, 0.08);
+      border-color: rgba(125, 249, 255, 0.5);
+    }
+
+    .panel-header {
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(125, 249, 255, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    .panel-header::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, 
+        transparent, 
+        rgba(125, 249, 255, 0.5), 
+        transparent);
+    }
+
+    .panel-title-container {
+      flex: 1;
+    }
+
+    .panel-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      color: #7df9ff;
+      text-shadow: 0 0 20px rgba(125, 249, 255, 0.4);
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+      background: linear-gradient(45deg, #7df9ff, #a0e7ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .panel-subtitle {
+      font-family: 'SpaceGrotesk', sans-serif;
+      font-size: 1rem;
+      color: #a0e7ff;
+      opacity: 0.8;
+    }
+
+    .close-btn {
+      background: rgba(125, 249, 255, 0.1);
+      border: 1px solid rgba(125, 249, 255, 0.3);
+      color: #7df9ff;
+      font-size: 1.8rem;
+      cursor: pointer;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(125, 249, 255, 0.2);
+      margin-left: 15px;
+    }
+
+    .close-btn:hover {
+      background: rgba(125, 249, 255, 0.2);
+      box-shadow: 0 0 25px rgba(125, 249, 255, 0.4);
+      transform: rotate(90deg);
+      border-color: rgba(125, 249, 255, 0.6);
+    }
+
+    .panel-toggle-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 999;
+      width: 60px;
+      height: 60px;
+      background: rgba(5, 5, 20, 0.92);
+      border: 1px solid rgba(125, 249, 255, 0.3);
+      border-radius: 50%;
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .panel-toggle-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 30px rgba(125, 249, 255, 0.4);
+      border-color: rgba(125, 249, 255, 0.6);
+    }
+
+    .panel-toggle-btn .icon {
+      font-size: 1.8rem;
+      color: #7df9ff;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(5deg); }
+    }
+
+    .category-section {
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .category-section::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, 
+        transparent, 
+        rgba(125, 249, 255, 0.3), 
+        transparent);
+    }
+
+    .category-title {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      padding-left: 40px;
+      border-left: 3px solid;
+      text-shadow: 0 0 10px rgba(255, 153, 102, 0.3);
+      font-family: 'Orbitron', sans-serif;
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 36px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .category-title:hover {
+      transform: translateX(5px);
+      text-shadow: 0 0 15px currentColor;
+    }
+
+    .solar-title {
+      border-left-color: #66ccff;
+      color: #66ccff;
+      position: relative;
+    }
+
+    .solar-title::before {
+      content: "☀️";
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.6rem;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 8px currentColor);
+    }
+
+    .solar-title::after {
+      content: "→";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.2rem;
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .solar-title:hover::after {
+      opacity: 1;
+      right: -10px;
+    }
+
+    .planets-title {
+      border-left-color: #ff9966;
+      color: #ff9966;
+    }
+    .planets-title::before {
+      content: "🪐";
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.6rem;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 8px currentColor);
+    }
+
+    .moons-title {
+      border-left-color: #66ccff;
+      color: #66ccff;
+    }
+    .moons-title::before {
+      content: "🌕";
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.6rem;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 8px currentColor);
+    }
+
+    .stars-title {
+      border-left-color: #ffcc00;
+      color: #ffcc00;
+    }
+    .stars-title::before {
+      content: "⭐";
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.6rem;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 8px currentColor);
+    }
+
+    .galaxies-title {
+      border-left-color: #9966ff;
+      color: #9966ff;
+    }
+    .galaxies-title::before {
+      content: "🌌";
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.6rem;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 8px currentColor);
+    }
+
+    .nebulae-title {
+      border-left-color: #ff66cc;
+      color: #ff66cc;
+    }
+    .nebulae-title::before {
+      content: "🌫️";
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.6rem;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 8px currentColor);
+    }
+
+    .phenomena-title {
+      border-left-color: #00ffcc;
+      color: #00ffcc;
+    }
+    .phenomena-title::before {
+      content: "🌀";
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.6rem;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 8px currentColor);
+    }
+
+    .item-list {
+      list-style: none;
+      padding-left: 15px;
+    }
+
+    .item-list li {
+      margin-bottom: 10px;
+      padding: 12px 15px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 8px;
+      border-left: 2px solid transparent;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      backdrop-filter: blur(5px);
+    }
+
+    .item-list li:hover {
+      background: rgba(125, 249, 255, 0.08);
+      transform: translateX(5px);
+      border-left-color: rgba(125, 249, 255, 0.5);
+      box-shadow: 0 0 20px rgba(125, 249, 255, 0.1);
+    }
+
+    .item-name {
+      font-weight: bold;
+      color: #fff;
+      font-size: 1.1rem;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+
+    .item-desc {
+      color: #a0e7ff;
+      font-style: italic;
+      margin-left: 8px;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    .item-list li:hover::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      left: calc(100% + 10px);
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(5, 5, 20, 0.95);
+      color: #7df9ff;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      border: 1px solid rgba(125, 249, 255, 0.3);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      z-index: 1001;
+      pointer-events: none;
+      animation: fadeIn 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-50%) translateX(-10px); }
+      to { opacity: 1; transform: translateY(-50%) translateX(0); }
+    }
+
+    .cosmic-stats {
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(125, 249, 255, 0.1);
+      position: relative;
+    }
+
+    .cosmic-stats::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, 
+        transparent, 
+        rgba(125, 249, 255, 0.3), 
+        transparent);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 15px;
+      background: rgba(20, 20, 50, 0.3);
+      border-radius: 10px;
+      border: 1px solid rgba(125, 249, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+    }
+
+    .stat-item:hover {
+      border-color: rgba(125, 249, 255, 0.3);
+      box-shadow: 0 0 20px rgba(125, 249, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: #a0e7ff;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.8;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      color: #7df9ff;
+      font-weight: bold;
+      text-shadow: 0 0 15px rgba(125, 249, 255, 0.4);
+      line-height: 1.2;
+    }
+
+    .stat-value.small {
+      font-size: 1.3rem;
+    }
+
+    .stat-value.large {
+      font-size: 2.2rem;
+      color: #ff9966;
+    }
+
+    .size-item {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .years-item {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .galaxies-item {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .mystery-item {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .weather-info {
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(20, 20, 50, 0.3);
+      border-radius: 10px;
+      border: 1px solid rgba(125, 249, 255, 0.1);
+      text-align: center;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+    }
+
+    .weather-info:hover {
+      border-color: rgba(125, 249, 255, 0.3);
+      box-shadow: 0 0 20px rgba(125, 249, 255, 0.1);
+    }
+
+    .temperature {
+      font-size: 1.8rem;
+      color: #ff9966;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+      text-shadow: 0 0 15px rgba(255, 153, 102, 0.4);
+    }
+
+    .weather-condition {
+      color: #a0e7ff;
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    .cosmic-panel.minimized {
+      width: 60px;
+      height: 60px;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 50%;
+      background: rgba(125, 249, 255, 0.3);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cosmic-panel.minimized .panel-header,
+    .cosmic-panel.minimized .category-section,
+    .cosmic-panel.minimized .cosmic-stats,
+    .cosmic-panel.minimized .weather-info {
+      display: none;
+    }
+
+    .cosmic-panel.minimized::before {
+      content: "🌌";
+      font-size: 2rem;
+      animation: pulse 2s infinite;
+    }
+
+    .cosmic-panel.minimized:hover {
+      background: rgba(125, 249, 255, 0.5);
+      box-shadow: 0 0 25px rgba(125, 249, 255, 0.8);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .content {
+      min-height: 100vh;
+      background: linear-gradient(135deg, 
+        rgba(5, 5, 20, 0.98) 0%, 
+        rgba(10, 10, 40, 0.95) 50%, 
+        rgba(5, 5, 20, 0.98) 100%);
+      color: #e6e6ff;
+      padding: 100px 20px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      transition: padding 0.3s ease;
+      overflow: hidden;
+    }
+
+    .content::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(125, 249, 255, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(160, 231, 255, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(102, 255, 204, 0.02) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
+      animation: etherealGlow 15s ease-in-out infinite alternate;
+    }
+
+    @keyframes etherealGlow {
+      0% {
+        opacity: 0.5;
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        opacity: 0.8;
+        transform: translateY(-20px) scale(1.05);
+      }
+      100% {
+        opacity: 0.5;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .content::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(1px 1px at 20% 30%, rgba(255, 255, 255, 0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 40% 80%, rgba(160, 231, 255, 0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 60% 10%, rgba(255, 255, 255, 0.2) 0%, transparent 100%),
+        radial-gradient(1px 1px at 80% 90%, rgba(125, 249, 255, 0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 30% 50%, rgba(255, 255, 255, 0.2) 0%, transparent 100%);
+      background-size: 300px 300px;
+      pointer-events: none;
+      z-index: 1;
+      animation: starTwinkle 4s ease-in-out infinite;
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.8; }
+    }
+
+    .cosmology-text {
+      max-width: 1000px;
+      line-height: 1.8;
+      font-size: 1.1rem;
+      position: relative;
+      z-index: 2;
+      background: rgba(10, 10, 30, 0.7);
+      padding: 50px;
+      border-radius: 12px;
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 0 40px rgba(125, 249, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(125, 249, 255, 0.1);
+    }
+
+    .cosmology-text::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background: linear-gradient(45deg, 
+        transparent 0%, 
+        rgba(125, 249, 255, 0.05) 50%, 
+        transparent 100%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .cosmology-text h2 {
+      font-size: 3.5rem;
+      margin-bottom: 40px;
+      color: #7df9ff;
+      text-shadow: 0 0 30px rgba(125, 249, 255, 0.3);
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 1px;
+      text-align: center;
+      background: linear-gradient(45deg, #7df9ff, #a0e7ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+    }
+
+    .cosmology-text h2::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 2px;
+      background: linear-gradient(90deg, 
+        transparent, 
+        rgba(125, 249, 255, 0.5), 
+        transparent);
+    }
+
+    .cosmology-text h2 span {
+      color: #7df9ff;
+      text-shadow: 0 0 30px rgba(125, 249, 255, 0.4);
+    }
+
+    .cosmology-text h3 {
+      font-size: 2rem;
+      margin: 50px 0 25px 0;
+      color: #ffcc00;
+      font-family: 'Orbitron', sans-serif;
+      border-left: 3px solid rgba(255, 204, 0, 0.5);
+      padding-left: 20px;
+      text-shadow: 0 0 20px rgba(255, 204, 0, 0.2);
+    }
+
+    .cosmology-text h4 {
+      font-size: 1.5rem;
+      margin: 35px 0 20px 0;
+      color: #66ffcc;
+      font-family: 'Orbitron', sans-serif;
+      text-shadow: 0 0 15px rgba(102, 255, 204, 0.2);
+    }
+
+    .cosmology-text p {
+      font-size: 1.15rem;
+      margin-bottom: 25px;
+      line-height: 1.9;
+      text-align: justify;
+      color: #e6e6ff;
+    }
+
+    .cosmology-text p:first-of-type {
+      font-size: 1.25rem;
+      font-weight: 500;
+      background: rgba(125, 249, 255, 0.05);
+      padding: 25px;
+      border-radius: 10px;
+      border-left: 4px solid rgba(125, 249, 255, 0.3);
+      color: #ffffff;
+      box-shadow: inset 0 0 20px rgba(125, 249, 255, 0.05);
+    }
+
+    .cosmology-text strong {
+      color: #ffcc00;
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+    }
+
+    .cosmology-text em {
+      color: #66ffcc;
+      font-style: italic;
+      text-shadow: 0 0 10px rgba(102, 255, 204, 0.2);
+    }
+
+    .cosmology-text a {
+      color: #7df9ff;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(125, 249, 255, 0.3);
+      transition: all 0.3s ease;
+      padding-bottom: 2px;
+    }
+
+    .cosmology-text a:hover {
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+      text-shadow: 0 0 10px rgba(125, 249, 255, 0.8);
+    }
+
+    .highlight-box {
+      background: rgba(255, 107, 157, 0.05);
+      border: 1px solid rgba(255, 107, 157, 0.1);
+      border-radius: 10px;
+      padding: 30px;
+      margin: 30px 0;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(5px);
+    }
+
+    .highlight-box::before {
+      content: "✨";
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 1.8rem;
+      opacity: 0.5;
+      animation: sparkle 2s ease-in-out infinite;
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.2); }
+    }
+
+    .mission-item {
+      background: rgba(102, 255, 204, 0.03);
+      border-left: 3px solid rgba(102, 255, 204, 0.3);
+      padding: 20px 25px;
+      margin: 15px 0;
+      border-radius: 0 10px 10px 0;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+    }
+
+    .mission-item:hover {
+      background: rgba(102, 255, 204, 0.08);
+      transform: translateX(5px);
+      box-shadow: 0 0 30px rgba(102, 255, 204, 0.1);
+    }
+
+    .question-item {
+      background: rgba(255, 204, 0, 0.03);
+      border: 1px solid rgba(255, 204, 0, 0.1);
+      border-radius: 10px;
+      padding: 25px;
+      margin: 20px 0;
+      position: relative;
+      backdrop-filter: blur(5px);
+    }
+
+    .question-item::before {
+      content: "❓";
+      position: absolute;
+      top: -15px;
+      left: 25px;
+      background: rgba(10, 10, 30, 0.9);
+      padding: 0 15px;
+      font-size: 1.5rem;
+      color: #ffcc00;
+      text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+    }
+
+    .quote {
+      font-style: italic;
+      font-size: 1.3rem;
+      color: #a0e7ff;
+      border-left: 3px solid rgba(125, 249, 255, 0.3);
+      padding-left: 25px;
+      margin: 40px 0;
+      background: rgba(125, 249, 255, 0.03);
+      padding: 30px;
+      border-radius: 0 12px 12px 0;
+      backdrop-filter: blur(5px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote::before {
+      content: "❝";
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 4rem;
+      color: rgba(125, 249, 255, 0.1);
+      line-height: 1;
+    }
+
+    .quote::after {
+      content: "❞";
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      font-size: 4rem;
+      color: rgba(125, 249, 255, 0.1);
+      line-height: 1;
+    }
+
+    .footer {
+      background: rgba(5, 5, 20, 0.95);
+      padding: 20px;
+      text-align: center;
+      border-top: 1px solid rgba(125, 249, 255, 0.1);
+      position: relative;
+      z-index: 2;
+    }
+
+    .calculator-link {
+      color: #7df9ff;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-family: 'Orbitron', sans-serif;
+      padding: 10px 20px;
+      border: 1px solid rgba(125, 249, 255, 0.3);
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      display: inline-block;
+      margin: 10px;
+    }
+
+    .calculator-link:hover {
+      background: rgba(125, 249, 255, 0.1);
+      color: #ffffff;
+      border-color: rgba(125, 249, 255, 0.6);
+      box-shadow: 0 0 20px rgba(125, 249, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .cosmic-panel:not(.hidden) {
+        max-width: calc(100vw - 40px);
+        max-height: 80vh;
+        left: 20px;
+        top: 20px;
+        padding: 20px;
+      }
+      
+      .panel-toggle-btn {
+        left: 20px;
+        top: 20px;
+        width: 50px;
+        height: 50px;
+      }
+      
+      .panel-title {
+        font-size: 1.5rem;
+      }
+      
+      .panel-subtitle {
+        font-size: 0.9rem;
+      }
+      
+      .category-title {
+        font-size: 1.2rem;
+        padding-left: 35px;
+      }
+      
+      .category-title::before {
+        left: 8px;
+        font-size: 1.4rem;
+      }
+      
+      .item-name {
+        font-size: 1rem;
+      }
+      
+      .cosmology-text h2 {
+        font-size: 2.5rem;
+      }
+      
+      .cosmology-text h3 {
+        font-size: 1.7rem;
+      }
+      
+      .cosmology-text p {
+        font-size: 1.05rem;
+        text-align: left;
+      }
+      
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero-subtitle {
+        font-size: 1.1rem;
+        padding: 0 15px;
+      }
+      
+      .hero-subtitle .star {
+        font-size: 1.3rem;
+        margin: 0 5px;
+      }
+      
+      .cosmology-text {
+        padding: 30px 20px;
+      }
+      
+      .item-list li:hover::after {
+        display: none;
+      }
+      
+      .stats-grid {
+        gap: 10px;
+      }
+      
+      .stat-item {
+        padding: 12px 8px;
+      }
+      
+      .stat-value {
+        font-size: 1.5rem;
+      }
+      
+      .stat-value.large {
+        font-size: 1.8rem;
+      }
+    }
+
+    .cosmic-panel::-webkit-scrollbar,
+    .content::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .cosmic-panel::-webkit-scrollbar-track,
+    .content::-webkit-scrollbar-track {
+      background: rgba(20, 20, 50, 0.3);
+      border-radius: 4px;
+    }
+
+    .cosmic-panel::-webkit-scrollbar-thumb,
+    .content::-webkit-scrollbar-thumb {
+      background: rgba(125, 249, 255, 0.3);
+      border-radius: 4px;
+    }
+
+    .cosmic-panel::-webkit-scrollbar-thumb:hover,
+    .content::-webkit-scrollbar-thumb:hover {
+      background: rgba(125, 249, 255, 0.5);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="universe" id="universeBg"></div>
+
+  <div class="hero">
+    <h1>Welcome to My Universe</h1>
+    <div class="hero-subtitle">
+      <span class="star">✨</span>
+      Fascinating, isn't it? Piqued your interest? Step beyond the stars and into the unknown together, my dear Astronomer! :)
+      <span class="star">✨</span>
+    </div>
+  </div>
+
+  <div class="panel-toggle-btn" id="panelToggleBtn">
+    <div class="icon">🌌</div>
+  </div>
+
+  <div class="cosmic-panel" id="cosmicPanel">
+    <div class="panel-header">
+      <div class="panel-title-container">
+        <div class="panel-title">Cosmic Explorer</div>
+        <div class="panel-subtitle">Navigate the Universe</div>
+      </div>
+      <button class="close-btn" id="closePanel">×</button>
+    </div>
+    
+    <div class="category-section">
+      <div class="category-title solar-title" id="solarSystemLink">Solar System:</div>
+      <ul class="item-list">
+        <li data-tooltip="Our home star">
+          <span class="item-name">The Sun</span>
+          <span class="item-desc">- Center of our system</span>
+        </li>
+        <li data-tooltip="Inner rocky planets">
+          <span class="item-name">Terrestrial Planets</span>
+          <span class="item-desc">- Mercury to Mars</span>
+        </li>
+        <li data-tooltip="Gas giants and ice giants">
+          <span class="item-name">Jovian Planets</span>
+          <span class="item-desc">- Jupiter to Neptune</span>
+        </li>
+        <li data-tooltip="Beyond Neptune">
+          <span class="item-name">Kuiper Belt</span>
+          <span class="item-desc">- Icy objects region</span>
+        </li>
+        <li data-tooltip="Cometary cloud">
+          <span class="item-name">Oort Cloud</span>
+          <span class="item-desc">- Outer solar system</span>
+        </li>
+        <li data-tooltip="Between Mars and Jupiter">
+          <span class="item-name">Asteroid Belt</span>
+          <span class="item-desc">- Rocky fragments</span>
+        </li>
+      </ul>
+    </div>
+    
+    <div class="category-section">
+      <div class="category-title planets-title">Planets:</div>
+      <ul class="item-list">
+        <li data-tooltip="Nickname: The Swift Planet">
+          <span class="item-name">Mercury</span>
+          <span class="item-desc">- The Swift Planet</span>
+        </li>
+        <li data-tooltip="Nickname: The Morning/Evening Star">
+          <span class="item-name">Venus</span>
+          <span class="item-desc">- The Morning/Evening Planet</span>
+        </li>
+        <li data-tooltip="Nickname: The Blue Marble">
+          <span class="item-name">Earth</span>
+          <span class="item-desc">- Our Home</span>
+        </li>
+        <li data-tooltip="Nickname: The Red Planet">
+          <span class="item-name">Mars</span>
+          <span class="item-desc">- The Red Planet</span>
+        </li>
+        <li data-tooltip="Nickname: The Giant Planet">
+          <span class="item-name">Jupiter</span>
+          <span class="item-desc">- The Gas Giant</span>
+        </li>
+        <li data-tooltip="Nickname: The Jewel of the Solar System">
+          <span class="item-name">Saturn</span>
+          <span class="item-desc">- The Ringed Giant</span>
+        </li>
+        <li data-tooltip="Nickname: The Sideways Planet">
+          <span class="item-name">Uranus</span>
+          <span class="item-desc">- The Ice Giant</span>
+        </li>
+        <li data-tooltip="Nickname: The Windy Planet">
+          <span class="item-name">Neptune</span>
+          <span class="item-desc">- The Big Blue Planet</span>
+        </li>
+        <li data-tooltip="Nickname: The Dwarf Planet">
+          <span class="item-name">Pluto</span>
+          <span class="item-desc">- The Potted One</span>
+        </li>
+      </ul>
+    </div>
+    
+    <div class="category-section">
+      <div class="category-title moons-title">Moons:</div>
+      <ul class="item-list">
+        <li data-tooltip="Planet: Earth">
+          <span class="item-name">Luna</span>
+          <span class="item-desc">- Earth's moon</span>
+        </li>
+        <li data-tooltip="Planet: Jupiter">
+          <span class="item-name">Galilean moons</span>
+          <span class="item-desc">- Jupiter's moons</span>
+        </li>
+        <li data-tooltip="Planet: Mars">
+          <span class="item-name">Phobos</span>
+          <span class="item-desc">- Mars's moon</span>
+        </li>
+        <li data-tooltip="Planet: Mars">
+          <span class="item-name">Deimos</span>
+          <span class="item-desc">- Mars's moon</span>
+        </li>
+        <li data-tooltip="Planet: Saturn">
+          <span class="item-name">Titan</span>
+          <span class="item-desc">- Saturn's largest moon</span>
+        </li>
+        <li data-tooltip="Planet: Uranus">
+          <span class="item-name">Oberon</span>
+          <span class="item-desc">- Uranus's moon</span>
+        </li>
+        <li data-tooltip="Planet: Uranus">
+          <span class="item-name">Ariel</span>
+          <span class="item-desc">- Uranus's moon</span>
+        </li>
+        <li data-tooltip="Planet: Neptune">
+          <span class="item-name">Triton</span>
+          <span class="item-desc">- Neptune's moon</span>
+        </li>
+        <li data-tooltip="Planet: Neptune">
+          <span class="item-name">Nereid</span>
+          <span class="item-desc">- Neptune's moon</span>
+        </li>
+      </ul>
+    </div>
+    
+    <div class="category-section">
+      <div class="category-title stars-title">Stars:</div>
+      <ul class="item-list">
+        <li data-tooltip="Type: G-type Main Sequence">
+          <span class="item-name">Sun</span>
+          <span class="item-desc">- Our Star</span>
+        </li>
+        <li data-tooltip="Type: Binary Star System">
+          <span class="item-name">Sirius</span>
+          <span class="item-desc">- The Dog Star</span>
+        </li>
+        <li data-tooltip="Type: Cepheid Variable">
+          <span class="item-name">Polaris</span>
+          <span class="item-desc">- North Star</span>
+        </li>
+        <li data-tooltip="Type: Red Supergiant">
+          <span class="item-name">Betelgeuse</span>
+          <span class="item-desc">- Orion's Shoulder</span>
+        </li>
+        <li data-tooltip="Type: White Main Sequence">
+          <span class="item-name">Vega</span>
+          <span class="item-desc">- The Harp Star</span>
+        </li>
+        <li data-tooltip="Type: Blue Supergiant">
+          <span class="item-name">Rigel</span>
+          <span class="item-desc">- Orion's Foot</span>
+        </li>
+        <li data-tooltip="Type: Red Giant">
+          <span class="item-name">Arcturus</span>
+          <span class="item-desc">- The Bear Guardian</span>
+        </li>
+        <li data-tooltip="Type: Yellow Supergiant">
+          <span class="item-name">Canopus</span>
+          <span class="item-desc">- The Great Star</span>
+        </li>
+      </ul>
+    </div>
+    
+    <div class="category-section">
+      <div class="category-title galaxies-title">Galaxies:</div>
+      <ul class="item-list">
+        <li data-tooltip="Type: Barred Spiral Galaxy">
+          <span class="item-name">Milky Way</span>
+          <span class="item-desc">- Our Galaxy</span>
+        </li>
+        <li data-tooltip="Type: Spiral Galaxy">
+          <span class="item-name">Andromeda</span>
+          <span class="item-desc">- M31, Our Neighbor</span>
+        </li>
+        <li data-tooltip="Type: Whirlpool Galaxy">
+          <span class="item-name">M51</span>
+          <span class="item-desc">- The Whirlpool</span>
+        </li>
+        <li data-tooltip="Type: Spiral Galaxy">
+          <span class="item-name">Triangulum</span>
+          <span class="item-desc">- M33</span>
+        </li>
+        <li data-tooltip="Type: Sombrero Galaxy">
+          <span class="item-name">M104</span>
+          <span class="item-desc">- The Sombrero</span>
+        </li>
+        <li data-tooltip="Type: Elliptical Galaxy">
+          <span class="item-name">M87</span>
+          <span class="item-desc">- Virgo A</span>
+        </li>
+        <li data-tooltip="Type: Irregular Galaxy">
+          <span class="item-name">Large Magellanic Cloud</span>
+          <span class="item-desc">- Satellite Galaxy</span>
+        </li>
+        <li data-tooltip="Type: Spiral Galaxy">
+          <span class="item-name">Pinwheel Galaxy</span>
+          <span class="item-desc">- M101</span>
+        </li>
+      </ul>
+    </div>
+    
+    <div class="category-section">
+      <div class="category-title nebulae-title">Nebulae:</div>
+      <ul class="item-list">
+        <li data-tooltip="Type: Diffuse Nebula">
+          <span class="item-name">Orion Nebula</span>
+          <span class="item-desc">- M42, Star Factory</span>
+        </li>
+        <li data-tooltip="Type: Planetary Nebula">
+          <span class="item-name">Ring Nebula</span>
+          <span class="item-desc">- M57</span>
+        </li>
+        <li data-tooltip="Type: Supernova Remnant">
+          <span class="item-name">Crab Nebula</span>
+          <span class="item-desc">- M1</span>
+        </li>
+        <li data-tooltip="Type: Emission Nebula">
+          <span class="item-name">Lagoon Nebula</span>
+          <span class="item-desc">- M8</span>
+        </li>
+        <li data-tooltip="Type: Dark Nebula">
+          <span class="item-name">Horsehead Nebula</span>
+          <span class="item-desc">- Barnard 33</span>
+        </li>
+        <li data-tooltip="Type: Reflection Nebula">
+          <span class="item-name">Witch Head Nebula</span>
+          <span class="item-desc">- IC 2118</span>
+        </li>
+        <li data-tooltip="Type: Planetary Nebula">
+          <span class="item-name">Helix Nebula</span>
+          <span class="item-desc">- Eye of God</span>
+        </li>
+        <li data-tooltip="Type: Emission Nebula">
+          <span class="item-name">Carina Nebula</span>
+          <span class="item-desc">- NGC 3372</span>
+        </li>
+      </ul>
+    </div>
+    
+    <div class="category-section">
+      <div class="category-title phenomena-title">Cosmic Phenomena:</div>
+      <ul class="item-list">
+        <li data-tooltip="Description: Region of spacetime with intense gravity">
+          <span class="item-name">Black Hole</span>
+          <span class="item-desc">- Event Horizon</span>
+        </li>
+        <li data-tooltip="Description: Icy small Solar System body">
+          <span class="item-name">Comet</span>
+          <span class="item-desc">- Icy Wanderer</span>
+        </li>
+        <li data-tooltip="Description: Explosive death of a star">
+          <span class="item-name">Supernova</span>
+          <span class="item-desc">- Stellar Death</span>
+        </li>
+        <li data-tooltip="Description: Small rocky or metallic body">
+          <span class="item-name">Meteor</span>
+          <span class="item-desc">- Shooting Star</span>
+        </li>
+        <li data-tooltip="Description: Extremely luminous active galactic nucleus">
+          <span class="item-name">Quasar</span>
+          <span class="item-desc">- Active Galaxy</span>
+        </li>
+        <li data-tooltip="Description: Theoretical passage through spacetime">
+          <span class="item-name">Wormhole</span>
+          <span class="item-desc">- Hypothetical</span>
+        </li>
+        <li data-tooltip="Description: Rapidly rotating neutron star">
+          <span class="item-name">Pulsar</span>
+          <span class="item-desc">- Cosmic Lighthouse</span>
+        </li>
+        <li data-tooltip="Description: Ripples in spacetime">
+          <span class="item-name">Gravitational Waves</span>
+          <span class="item-desc">- Space-time Ripples</span>
+        </li>
+      </ul>
+    </div>
+    
+    <div class="cosmic-stats">
+      <div class="stats-grid">
+        <div class="stat-item size-item">
+          <div class="stat-label">Observable Universe Size</div>
+          <div class="stat-value large">93 bn ly</div>
+        </div>
+        <div class="stat-item years-item">
+          <div class="stat-label">Age of Universe</div>
+          <div class="stat-value">13.8 bn yrs</div>
+        </div>
+        <div class="stat-item galaxies-item">
+          <div class="stat-label">Galaxies</div>
+          <div class="stat-value">2 trillion</div>
+        </div>
+        <div class="stat-item mystery-item">
+          <div class="stat-label">Dark Matter</div>
+          <div class="stat-value small">85% unknown</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="weather-info">
+      <span class="temperature">−270°C</span>
+      <span class="weather-condition">Cosmic Background</span>
+    </div>
+  </div>
+
+  <div class="content" id="mainContent">
+    <div class="cosmology-text">
+      <h2>The <span>Wonders of the Universe</span></h2>
+      
+      <h3>What is Cosmology?</h3>
+      <p>Cosmology is a branch of astronomy that involves the origin and evolution of the universe, from the Big Bang to today and on into the future. According to NASA, the definition of cosmology is "the scientific study of the large scale properties of the universe as a whole."</p>
+      
+      <p>Cosmologists puzzle over exotic concepts like string theory, dark matter and dark energy and whether there is one universe or many (sometimes called the multiverse). While other aspects astronomy deal with individual objects and phenomena or collections of objects, cosmology spans the entire universe from birth to death, with a wealth of mysteries at every stage.</p>
+      
+      <div class="highlight-box">
+        <h4>Key Insight</h4>
+        <p>Cosmology studies the universe as a whole system, not just individual celestial objects.</p>
+      </div>
+      
+      <h3>History of Cosmology & Astronomy</h3>
+      <p>Humanity's understanding of the universe has evolved significantly over time. In the early history of astronomy, Earth was regarded as the center of all things, with planets and stars orbiting it. In the 16th century, Polish scientist Nicolaus Copernicus suggested that Earth and the other planets in the solar system in fact orbited the sun, creating a profound shift in the understanding of the cosmos, according to The Royal Society. In the late 17th century, Isaac Newton calculated how the forces between planets — specifically the gravitational forces — interacted.</p>
+      
+      <p>Before the solar system was understood, people thought all planets orbited Earth. The dawn of the 20th century brought further insights into comprehending the vast universe. Albert Einstein proposed the unification of space and time in his General Theory of Relativity. In the early 1900s, scientists were debating whether the Milky Way contained the whole universe within its span, or whether it was simply one of many collections of stars.</p>
+      
+      <p>Edwin Hubble calculated the distance to a fuzzy nebulous object in the sky and determined that it lay outside of the Milky Way, proving our galaxy to be a small drop in the enormous universe, according to Scientific American. Using General Relativity to lay the framework, Hubble measured other galaxies and determined that they were rushing away from us, leading him to conclude that the universe was not static but expanding.</p>
+      
+      <p>In recent decades, cosmologist Stephen Hawking determined that the universe itself is not infinite but has a definite size. However, it lacks a definite boundary. This is similar to Earth; although the planet is finite, a person traveling around it would never find the "end" but would instead constantly circle the globe. Hawking also proposed that the universe would not continue on forever but would eventually end.</p>
+      
+      <h3>Cosmological Missions & Instruments</h3>
+      <p>Launched in November 1989, NASA's Cosmic Background Explorer (COBE) took precise measurements of radiation across the sky. The mission operated until 1993.</p>
+      
+      <div class="mission-item">
+        <strong>Hubble Space Telescope</strong> - Although NASA's Hubble Space Telescope is probably best known for its astounding images, a primary mission was cosmological. By more accurately measuring the distances to Cepheid variables, stars with a well-defined ratio between their brightness and their pulsations, Hubble helped to refine measurements regarding how the universe is expanding. Since its launch, astronomers have continued to use Hubble to make cosmological measurements and refine existing ones.
+      </div>
+      
+      <p>NASA's COBE satellite precisely mapped cosmic microwave background. Thanks to Hubble, "If you put in a box all the ways that dark energy might differ from the cosmological constant, that box would now be three times smaller," cosmologist Adam Riess of the Space Telescope Science Institute said in a statement. "That's progress, but we still have a long way to go to pin down the nature of dark energy."</p>
+      
+      <p>NASA's Wilkinson Microwave Anisotropy Probe (WMAP) was a spacecraft that operated from 2001 to 2010. WMAP mapped tiny fluctuations in the cosmic microwave background (CMB), the ancient light from the early universe, and determined that ordinary atoms make up only 4.6 percent of the universe, while dark matter makes up 24 percent.</p>
+      
+      <p>"Lingering doubts about the existence of dark energy and the composition of the universe dissolved when the WMAP satellite took the most detailed picture ever of the cosmic microwave background," said cosmologist Charles Seife in the journal Science.</p>
+      
+      <p>The European Space Agency's Planck space mission ran from 2009 to 2013 and continued the study of the cosmic microwave background. ESA is currently developing the Euclid mission, which should launch in 2023, according to ESA's fact sheet. Euclid will study dark matter and dark energy with greater precision, tracing its distribution and evolution through the universe.</p>
+      
+      <div class="quote">
+        "At the heart of the mission is one of the billion pound questions of physics," the ESA's David Parker said in a statement.
+      </div>
+      
+      <h3>Common Cosmological Questions</h3>
+      
+      <div class="question-item">
+        <h4>What came before the Big Bang?</h4>
+        <p>Because of the enclosed and finite nature of the universe, we cannot see "outside" of our own universe. Space and time began with the Big Bang. While there are a number of speculations about the existence of other universes, there is no practical way to observe them, and as such there will never be any evidence for (or against!) them.</p>
+      </div>
+      
+      <div class="question-item">
+        <h4>Where did the Big Bang happen?</h4>
+        <p>The Big Bang did not happen at a single point but instead was the appearance of space and time throughout the entire universe at once, according to Live Science.</p>
+      </div>
+      
+      <div class="question-item">
+        <h4>If other galaxies all seem to be rushing away from us, doesn't that place us at the center of the universe?</h4>
+        <p>No, because if we were to travel to a distant galaxy, it would seem that all surrounding galaxies were similarly rushing away. Think of the universe as a giant balloon. If you mark multiple points on the balloon, then blow it up, you would note that each point is moving away from all of the others, though none are at the center. The expansion of the universe functions in much the same way.</p>
+      </div>
+      
+      <div class="question-item">
+        <h4>How old is the universe?</h4>
+        <p>According to data released by the Planck team in 2013, the universe is 13.8 billion years old, give or take a hundred million years or so, according to the Norwegian University of Life Sciences. Planck determined the age after mapping tiny temperature fluctuations in the CMB.</p>
+      </div>
+      
+      <div class="question-item">
+        <h4>Will the universe end? If so, how?</h4>
+        <p>Whether or not the universe will come to an end depends on its density — how spread out the matter within it might be. Scientists have calculated a "critical density" for the universe. If its true density is greater than their calculations, eventually the expansion of the universe will slow and then, ultimately, reverse until it collapses. However, if the density is less than the critical density, the universe will continue to expand forever, Space.com previously reported.</p>
+      </div>
+      
+      <div class="question-item">
+        <h4>Which came first, the galaxy or the stars?</h4>
+        <p>The post-Big Bang universe was composed predominantly of hydrogen, with a little bit of helium thrown in for good measure, according to NASA. Gravity caused the hydrogen to collapse inward, forming structures. According to the Department of Physics and Astronomy at Uppsala University, the first stars are likely to have formed before the first galaxies, when the universe was about 100 million years old.</p>
+      </div>
+      
+      <p><em>Cosmology continues to be one of the most fascinating and mysterious fields of science, constantly challenging our understanding of reality itself.</em></p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <a href="calculator.html" class="calculator-link">Simple Calculator</a>
+  </div>
+
+  <script>
+    const cosmicPanel = document.getElementById('cosmicPanel');
+    const closePanelBtn = document.getElementById('closePanel');
+    const panelToggleBtn = document.getElementById('panelToggleBtn');
+    const universeBg = document.getElementById('universeBg');
+    const solarSystemLink = document.getElementById('solarSystemLink');
+    
+    panelToggleBtn.addEventListener('click', function() {
+      cosmicPanel.classList.remove('hidden');
+      panelToggleBtn.style.display = 'none';
+    });
+    
+    closePanelBtn.addEventListener('click', function() {
+      cosmicPanel.classList.add('hidden');
+      panelToggleBtn.style.display = 'flex';
+    });
+    
+    window.addEventListener('scroll', function() {
+      const scrollY = window.scrollY;
+      const windowHeight = window.innerHeight;
+      
+      if (scrollY > windowHeight * 0.3) {
+        universeBg.classList.add('hidden');
+      } else {
+        universeBg.classList.remove('hidden');
+      }
+    });
+    
+    solarSystemLink.addEventListener('click', function() {
+      sessionStorage.setItem('cosmicPanelState', 'open');
+      sessionStorage.setItem('universeHidden', universeBg.classList.contains('hidden'));
+      sessionStorage.setItem('scrollPosition', window.scrollY);
+      
+      window.location.href = 'SolarSystem.html';
+    });
+    
+    window.addEventListener('load', function() {
+      const panelState = sessionStorage.getItem('cosmicPanelState');
+      if (panelState === 'open') {
+        cosmicPanel.classList.remove('hidden');
+        panelToggleBtn.style.display = 'none';
+        
+        const universeHidden = sessionStorage.getItem('universeHidden');
+        if (universeHidden === 'true') {
+          universeBg.classList.add('hidden');
+        }
+        
+        const scrollPos = sessionStorage.getItem('scrollPosition');
+        if (scrollPos) {
+          window.scrollTo(0, parseInt(scrollPos));
+        }
+        
+        sessionStorage.removeItem('cosmicPanelState');
+        sessionStorage.removeItem('universeHidden');
+        sessionStorage.removeItem('scrollPosition');
+      }
+    });
+    
+    solarSystemLink.addEventListener('mousedown', function() {
+      this.style.transform = 'translateX(5px) scale(0.95)';
+      this.style.color = '#ffffff';
+      this.style.textShadow = '0 0 20px #ffffff';
+    });
+    
+    solarSystemLink.addEventListener('mouseup', function() {
+      this.style.transform = 'translateX(5px) scale(1)';
+      this.style.color = '#66ccff';
+      this.style.textShadow = '0 0 15px #66ccff';
+    });
+    
+    solarSystemLink.addEventListener('mouseleave', function() {
+      this.style.transform = 'translateX(0) scale(1)';
+      this.style.color = '#66ccff';
+      this.style.textShadow = '0 0 10px rgba(255, 153, 102, 0.3)';
+    });
+    
+    solarSystemLink.addEventListener('mouseenter', function() {
+      this.style.color = '#ffffff';
+      this.style.textShadow = '0 0 20px #ffffff';
+    });
+    
+    solarSystemLink.addEventListener('mouseleave', function() {
+      this.style.color = '#66ccff';
+      this.style.textShadow = '0 0 10px rgba(255, 153, 102, 0.3)';
+    });
+  </script>
+</body>
+</html>

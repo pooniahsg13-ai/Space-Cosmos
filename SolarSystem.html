@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>What is the solar system?</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .main-article {
+            max-width: 800px;
+        }
+        
+        .article-title {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            color: #000;
+            letter-spacing: 1.5px;
+            line-height: 1.3;
+            text-transform: uppercase;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #0066cc;
+        }
+        
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 50px 0 25px 0;
+            color: #000;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #eee;
+            letter-spacing: 1px;
+            line-height: 1.4;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-transform: uppercase;
+        }
+        
+        .content-block {
+            margin-bottom: 50px;
+        }
+        
+        .image-container {
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .article-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+        
+        .highlight-box {
+            background-color: #f5f5f5;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 5px solid #0066cc;
+            border-radius: 4px;
+        }
+        
+        .highlight-box h4 {
+            margin-bottom: 15px;
+            color: #0066cc;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .planet-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .planet-item {
+            text-align: center;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            color: #333;
+            display: block;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            border: 1px solid #ddd;
+        }
+        
+        .planet-item:hover {
+            background-color: #e6f2ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .toc-container {
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+            background-color: #f9f9f9;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+            border: 1px solid #ddd;
+        }
+        
+        .toc-title {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #000;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #0066cc;
+            letter-spacing: 1px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-transform: uppercase;
+        }
+        
+        .toc-list {
+            list-style-type: none;
+        }
+        
+        .toc-item {
+            margin-bottom: 12px;
+            padding-left: 10px;
+            border-left: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+        
+        .toc-item:hover {
+            border-left-color: #0066cc;
+            transform: translateX(5px);
+        }
+        
+        .toc-link {
+            text-decoration: none;
+            color: #333;
+            padding: 8px 0;
+            display: block;
+            transition: all 0.2s ease;
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        
+        .toc-link:hover {
+            color: #0066cc;
+            font-weight: 600;
+        }
+        
+        .scientific-term {
+            font-weight: 600;
+            color: #0066cc;
+            cursor: help;
+            border-bottom: 2px dotted #0066cc;
+            padding: 0 2px;
+            letter-spacing: 0.3px;
+        }
+        
+        @media (max-width: 1024px) {
+            body {
+                grid-template-columns: 250px 1fr;
+                gap: 30px;
+            }
+            
+            .article-title {
+                font-size: 34px;
+            }
+            
+            .section-title {
+                font-size: 26px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .toc-container {
+                position: static;
+                width: 100%;
+                margin-bottom: 30px;
+                max-height: none;
+            }
+            
+            .planet-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .article-title {
+                font-size: 30px;
+                letter-spacing: 1px;
+                margin-bottom: 30px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+                margin: 40px 0 20px 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            .planet-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .toc-container {
+                padding: 20px;
+            }
+            
+            .article-title {
+                font-size: 26px;
+                letter-spacing: 0.5px;
+            }
+            
+            .section-title {
+                font-size: 22px;
+                letter-spacing: 0.5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="toc-container">
+        <h3 class="toc-title">Contents</h3>
+        <ul class="toc-list">
+            <li class="toc-item"><a href="#intro" class="toc-link">What is the solar system?</a></li>
+            <li class="toc-item"><a href="#eight-planets" class="toc-link">Eight very different planets</a></li>
+            <li class="toc-item"><a href="#ninth-planet" class="toc-link">Is there a ninth planet?</a></li>
+            <li class="toc-item"><a href="#formation" class="toc-link">System formed under extreme pressure</a></li>
+            <li class="toc-item"><a href="#one-among-billions" class="toc-link">One among billions of billions</a></li>
+            <li class="toc-item"><a href="#sun" class="toc-link">Our dynamic Sun</a></li>
+            <li class="toc-item"><a href="#rocky-planets" class="toc-link">Rocky inner planets</a></li>
+            <li class="toc-item"><a href="#gas-giants" class="toc-link">Gas and ice giants</a></li>
+            <li class="toc-item"><a href="#planet-grid" class="toc-link">Planets of our Solar System</a></li>
+            <li class="toc-item"><a href="#moons" class="toc-link">Moons</a></li>
+            <li class="toc-item"><a href="#dwarf-planets" class="toc-link">Dwarf planets & asteroids</a></li>
+            <li class="toc-item"><a href="#comets" class="toc-link">Comets</a></li>
+        </ul>
+    </div>
+
+    <article class="main-article">
+        <h1 class="article-title">What is the solar system?</h1>
+
+        <div class="content-block" id="intro">
+            <p>
+                Our solar system contains eight diverse planets orbiting <span class="scientific-term" title="The Sun - Center of our system">the Sun</span>. Earth has temperate conditions perfect for life, while Venus is extremely hot and planets like Mars and Neptune are very cold. Each planet is unique in size, composition, and atmosphere.
+            </p>
+        </div>
+
+        <div class="image-container">
+            <img src="C:/Users/sahil/OneDrive/Desktop/Website Design Concepts/Assignments/illustration-surface-soleil.jpg" 
+                 alt="Artist's impression of the Sun's surface" class="article-image">
+        </div>
+
+        <div class="content-block" id="eight-planets">
+            <h2 class="section-title">Eight very different planets</h2>
+            <p>
+                Planets vary dramatically in size - from tiny Mercury to giant Jupiter. Their orbits range from Mercury's 3-month trip around the Sun to Neptune's 165-year journey. Beyond planets, our system includes dwarf planets, asteroids, and comets.
+            </p>
+        </div>
+
+        <div class="content-block" id="ninth-planet">
+            <h2 class="section-title">Is there a ninth planet?</h2>
+            <p>
+                Pluto was reclassified as a dwarf planet in 2006. However, astronomers suspect another large planet might exist at our solar system's edge, possibly in the <span class="scientific-term" title="Kuiper Belt - Icy objects region">Kuiper Belt</span> or even beyond in the <span class="scientific-term" title="Oort Cloud - Outer solar system">Oort Cloud</span>, influencing asteroid paths. This potential "Planet Nine" remains undiscovered but could be ten times Earth's mass.
+            </p>
+        </div>
+
+        <div class="content-block" id="formation">
+            <h2 class="section-title">System formed under extreme pressure</h2>
+            <p>
+                Our solar system formed 4.6 billion years ago from a collapsing gas cloud. The Sun ignited through nuclear fusion, while remaining material formed planets. Within millions of years, four rocky inner planets and four giant outer planets took shape, with the <span class="scientific-term" title="Asteroid Belt - Rocky fragments">Asteroid Belt</span> between them.
+            </p>
+        </div>
+
+        <div class="content-block" id="one-among-billions">
+            <h2 class="section-title">One among billions of billions</h2>
+            <p>
+                Our solar system is just one of countless planetary systems in the Milky Way galaxy. The nearest star system, Alpha Centauri, is 4.37 light-years away. Only Voyager 1 has traveled beyond our solar system, while telescopes reveal billions of other planetary systems throughout the universe.
+            </p>
+        </div>
+
+        <div class="image-container">
+            <img src="C:/Users/sahil/OneDrive/Desktop/Website Design Concepts/Assignments/voie-lactee-illustration.jpg" 
+                 alt="Artist's view of our Milky Way galaxy" class="article-image">
+        </div>
+
+        <div class="content-block" id="sun">
+            <h2 class="section-title">Our dynamic Sun</h2>
+            <div class="highlight-box">
+                <h4>The Sun - Center of our system</h4>
+                <p>Our Sun is a yellow dwarf star containing 99.9% of our solar system's mass. Its gravitational pull keeps all planets, asteroids, and comets in orbit around it.</p>
+            </div>
+            <p>
+                The Sun experiences intense solar flares every 11 years that release massive energy. Earth's magnetic field protects us from most effects, but these solar storms can disrupt satellites and power grids. Space missions study these solar cycles to better understand our central star.
+            </p>
+        </div>
+
+        <div class="image-container">
+            <img src="C:/Users/sahil/OneDrive/Desktop/Website Design Concepts/Assignments/soleil-eruption-sdo.jpg" 
+                 alt="Sun eruption" class="article-image">
+        </div>
+
+        <div class="content-block" id="rocky-planets">
+            <h2 class="section-title">Rocky inner planets</h2>
+            <div class="highlight-box">
+                <h4>Terrestrial Planets - Mercury to Mars</h4>
+                <p>The four <span class="scientific-term" title="Terrestrial Planets - Mercury to Mars">terrestrial planets</span> (Mercury, Venus, Earth, and Mars) are characterized by their solid, rocky surfaces, metallic cores, and relatively small sizes compared to the outer planets.</p>
+            </div>
+            <p>
+                These rocky planets share similar compositions but have vastly different conditions. Mars intrigues scientists as it once had flowing water and a warmer climate, possibly supporting life. Current missions study why Mars lost its magnetic field and whether microbial life existed there. Mercury also has a magnetic field, puzzling for its small size.
+            </p>
+        </div>
+
+        <div class="image-container">
+            <img src="C:/Users/sahil/OneDrive/Desktop/Website Design Concepts/Assignments/mars-mars-express-2023_0.jpg" 
+                 alt="Mars" class="article-image">
+        </div>
+
+        <div class="content-block" id="gas-giants">
+            <h2 class="section-title">Gas and ice giants</h2>
+            <div class="highlight-box">
+                <h4>Jovian Planets - Jupiter to Neptune</h4>
+                <p>The <span class="scientific-term" title="Jovian Planets - Jupiter to Neptune">Jovian planets</span> include the gas giants (Jupiter and Saturn) and ice giants (Uranus and Neptune). These planets are massive, lack solid surfaces, and have extensive ring systems and numerous moons.</p>
+            </div>
+            <p>
+                Jupiter and Saturn are gas giants, while Uranus and Neptune are ice giants. Jupiter's Great Red Spot is a centuries-old storm with 400 km/h winds. Saturn's spectacular rings contain billions of ice particles. These giant planets hold many mysteries about storm formation and ring systems.
+            </p>
+        </div>
+
+        <div class="image-container">
+            <img src="C:/Users/sahil/OneDrive/Desktop/Website Design Concepts/Assignments/planete-saturne.jpg" 
+                 alt="Saturn" class="article-image">
+        </div>
+
+        <div class="content-block" id="planet-grid">
+            <h2 class="section-title">Planets of our Solar System</h2>
+            <div class="planet-grid">
+                <a href="mercury.html" class="planet-item">Mercury</a>
+                <a href="earth.html" class="planet-item">Earth</a>
+                <a href="jupiter.html" class="planet-item">Jupiter</a>
+                <a href="saturn.html" class="planet-item">Saturn</a>
+                <a href="venus.html" class="planet-item">Venus</a>
+                <a href="mars.html" class="planet-item">Mars</a>
+                <a href="uranus.html" class="planet-item">Uranus</a>
+                <a href="neptune.html" class="planet-item">Neptune</a>
+            </div>
+        </div>
+
+        <div class="content-block" id="moons">
+            <h2 class="section-title">Moons</h2>
+            <p>
+                Over 220 moons orbit solar system planets. Some, like Jupiter's Europa and Ganymede, may have subsurface oceans that could harbor life. Our Moon formed when a Mars-sized body collided with Earth. These moons provide clues about planetary formation and potential extraterrestrial life.
+            </p>
+        </div>
+
+        <div class="content-block" id="dwarf-planets">
+            <h2 class="section-title">Dwarf planets & asteroids</h2>
+            <div class="highlight-box">
+                <h4>Asteroid Belt - Rocky fragments</h4>
+                <p>Located between Mars and Jupiter, the <span class="scientific-term" title="Asteroid Belt - Rocky fragments">Asteroid Belt</span> contains millions of rocky remnants from the solar system's formation. These fragments never coalesced into a planet due to Jupiter's strong gravitational influence.</p>
+            </div>
+            <p>
+                Asteroids are rocky remnants from solar system formation. Some cross Earth's orbit, posing potential impact threats. Dwarf planets like Pluto are round but too small to clear their orbital paths. These objects help us understand our solar system's early history.
+            </p>
+        </div>
+
+        <div class="image-container">
+            <img src="C:/Users/sahil/OneDrive/Desktop/Website Design Concepts/Assignments/asteroide-ryugu.jpg" 
+                 alt="Asteroid Ryugu" class="article-image">
+        </div>
+
+        <div class="content-block" id="comets">
+            <h2 class="section-title">Comets</h2>
+            <div class="highlight-box">
+                <h4>Kuiper Belt & Oort Cloud - Icy objects regions</h4>
+                <p>The <span class="scientific-term" title="Kuiper Belt - Icy objects region">Kuiper Belt</span> extends beyond Neptune and contains icy bodies like Pluto. The <span class="scientific-term" title="Oort Cloud - Outer solar system">Oort Cloud</span> is a spherical shell of icy objects at the solar system's outer edge, the source of long-period comets.</p>
+            </div>
+            <p>
+                Comets develop majestic tails when approaching the Sun. Originating from the Kuiper Belt and Oort Cloud, these icy bodies formed with the solar system. Comets may have delivered water and organic molecules to Earth, potentially contributing to life's origins. Missions like Rosetta study comets to understand our cosmic beginnings.
+            </p>
+            
+            <div class="image-container">
+                <img src="C:/Users/sahil/OneDrive/Desktop/Website Design Concepts/Assignments/astronomers-release-stunning-new-images-of-the-interstellar-comet-3i-atlas-captured-across-multiple-observatories-with-unprecedented-clarity-4.jpg" 
+                     alt="Interstellar comet 3I/ATLAS captured with unprecedented clarity" class="article-image">
+            </div>
+        </div>
+    </article>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            document.querySelectorAll('.toc-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 20,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            const sections = document.querySelectorAll('.content-block');
+            const tocLinks = document.querySelectorAll('.toc-link');
+            
+            function highlightCurrentSection() {
+                let currentSection = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (window.scrollY >= (sectionTop - 100)) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+                
+                tocLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${currentSection}`) {
+                        link.classList.add('active');
+                        const listItem = link.closest('.toc-item');
+                        if (listItem) {
+                            document.querySelectorAll('.toc-item').forEach(item => {
+                                item.classList.remove('active');
+                            });
+                            listItem.classList.add('active');
+                        }
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', highlightCurrentSection);
+
+            const style = document.createElement('style');
+            style.textContent = `
+                .toc-link.active {
+                    color: #0066cc;
+                    font-weight: 600;
+                }
+                .toc-item.active {
+                    border-left-color: #0066cc;
+                    background-color: rgba(0, 102, 204, 0.05);
+                    padding-left: 15px;
+                }
+                .toc-item.active .toc-link {
+                    color: #0066cc;
+                    font-weight: 600;
+                }
+            `;
+            document.head.appendChild(style);
+            
+            const scientificTerms = document.querySelectorAll('.scientific-term');
+            scientificTerms.forEach(term => {
+                term.addEventListener('mouseenter', function(e) {
+                    const title = this.getAttribute('title');
+                    if (title) {
+                        const tooltip = document.createElement('div');
+                        tooltip.className = 'tooltip';
+                        tooltip.textContent = title;
+                        tooltip.style.position = 'absolute';
+                        tooltip.style.background = '#333';
+                        tooltip.style.color = '#fff';
+                        tooltip.style.padding = '8px 12px';
+                        tooltip.style.borderRadius = '4px';
+                        tooltip.style.fontSize = '14px';
+                        tooltip.style.zIndex = '1000';
+                        tooltip.style.maxWidth = '250px';
+                        tooltip.style.fontWeight = '500';
+                        tooltip.style.letterSpacing = '0.3px';
+                        tooltip.style.boxShadow = '0 4px 8px rgba(0,0,0,0.2)';
+                        
+                        document.body.appendChild(tooltip);
+                        
+                        const rect = this.getBoundingClientRect();
+                        tooltip.style.left = (rect.left + window.scrollX) + 'px';
+                        tooltip.style.top = (rect.top + window.scrollY - tooltip.offsetHeight - 10) + 'px';
+                        
+                        const tooltipRect = tooltip.getBoundingClientRect();
+                        if (tooltipRect.left < 10) {
+                            tooltip.style.left = '10px';
+                        }
+                        if (tooltipRect.right > window.innerWidth - 10) {
+                            tooltip.style.left = (window.innerWidth - tooltipRect.width - 10) + 'px';
+                        }
+                        
+                        this._tooltip = tooltip;
+                    }
+                });
+                
+                term.addEventListener('mouseleave', function() {
+                    if (this._tooltip) {
+                        document.body.removeChild(this._tooltip);
+                        this._tooltip = null;
+                    }
+                });
+            });
+            
+            const planetLinks = document.querySelectorAll('.planet-item');
+            planetLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    console.log(`Redirecting to ${this.textContent} page`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
